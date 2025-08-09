@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قلب نابض</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at center, #ffcccc, #ff99aa);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: 'Arial', sans-serif;
+    color: white;
+    overflow: hidden;
+  }
+  .heart {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    animation: beat 1s infinite;
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1) rotateY(0deg); }
+    25% { transform: scale(1.1) rotateY(15deg); }
+    50% { transform: scale(1.2) rotateY(0deg); }
+    75% { transform: scale(1.1) rotateY(-15deg); }
+  }
+  .heart:before,
+  .heart:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 75px;
+    height: 120px;
+    background: linear-gradient(145deg, #ff1a4d, #cc002e);
+    border-radius: 75px 75px 0 0;
+    box-shadow: inset -5px -5px 15px rgba(0,0,0,0.2), inset 5px 5px 15px rgba(255,255,255,0.2);
+  }
+  .heart:before {
+    left: 75px;
+    transform: rotate(-45deg);
+    transform-origin: 0 100%;
+  }
+  .heart:after {
+    left: 0;
+    transform: rotate(45deg);
+    transform-origin: 100% 100%;
+  }
+  .message {
+    display: none;
+    text-align: center;
+    font-size: 1.4em;
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    animation: fadeIn 1s ease forwards;
+    max-width: 80%;
+    line-height: 1.6em;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+<div class="heart" onclick="showMessage()"></div>
+<div class="message" id="msg">
+يا بعد روحي، يا أغلى وأجمل إنسان مر في حياتي، والله إنك غيرت عالمي كله، خليت أيامي أحلى وألوانها أزهى،
+وأحس كل لحظة معك كأنها هدية من السماء، أحبك حب ما ينقاس ولا يوصف، حب أكبر من حدود الكلمات وأعمق من المحيطات،
+أحبك بطريقة تخلي قلبي يدق بسرعة إذا سمعت صوتك، وعيني تلمع إذا شفتك، أحبك بكل تفاصيلك، بابتسامتك، بضحتك، حتى بعنادك اللي يعجبني.
+إنت مو بس حبيبي، إنت صديقي وأماني ودفاي، إنت اللي إذا ضاقت الدنيا ألجأ له وألقى كل شي يصير أهون،
+إنت اللي إذا تكلمت معك أحس الوقت يطير، وإذا غبت عني الدنيا تصير باردة وفاضية، أحبك حب ما مر على بشر،
+ولو بيدي أكتب اسمك على كل نجمة بالسماء عشان كل ما أحد شافها يعرف إنك ملكت قلبي،
+أحبك أمس واليوم وبكرة ودوم، وأوعدك إنك بتكون أول وآخر حب في حياتي ❤️
+</div>
+<script>
+function showMessage(){
+    document.getElementById('msg').style.display = 'block';
+}
+</script>
+</body>
+</html>
